@@ -1,59 +1,69 @@
-# 😂 Meme Generator
+# 😂 Animated Meme Generator
 
-A simple, dependency-free meme generator that runs entirely in the browser using the HTML5 Canvas. No backend, no build step.
+A dependency-free meme generator that runs entirely in the browser. No backend, no build step. Make moving memes and export them as GIFs.
 
 ## Features
 
-- Upload any image or pick a template
-- Top and bottom text with auto-wrapping
-- Adjustable font, size, text colour and outline colour
-- Download as PNG or copy to clipboard
-- Mobile friendly
+- **Animated memes from any picture or emoji**: bounce, shake, zoom pulse, wiggle, slow zoom and colour cycle
+- **Animated text**: wave, bounce, shake, pop and rainbow
+- **Upload a GIF** and the meme keeps its animation, with your text added to every frame
+- Top and bottom text with auto-wrapping, adjustable font, size and colours
+- Speed and length controls, with seamless loops
+- Download as GIF (or a still PNG)
+- Works on mobile
 
 ## Run locally
 
-Just open `index.html` in a browser, or serve the folder:
+GIF export uses a web worker, which browsers block when you open the file directly. Serve the folder instead:
 
 ```bash
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+On Windows, if `python3` isn't found, try `python -m http.server 8000` or `py -m http.server 8000`.
+
 ## Add your own templates
 
-1. Put images in the `templates/` folder (e.g. `templates/drake.jpg`).
+1. Put images or GIFs in a `templates/` folder (e.g. `templates/dance.gif`).
 2. Add them to the `TEMPLATES` array at the top of `script.js`:
 
 ```js
 const TEMPLATES = [
   { name: "Drake", src: "templates/drake.jpg" },
+  { name: "Dancing", src: "templates/dance.gif" },
 ];
 ```
 
 Only use images you have the rights to share.
 
-## Deploy to GitHub Pages
+## Project layout
 
-1. Create a new GitHub repo and push this folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: meme generator"
-git branch -M main
-git remote add origin https://github.com/<your-username>/meme-generator.git
-git push -u origin main
+```
+index.html
+style.css
+script.js
+lib/
+  gif.js              GIF encoder (gif.js, MIT)
+  gif.worker.js       encoder web worker
+  gifuct.min.js       GIF decoder (gifuct-js, MIT)
+.github/workflows/pages.yml
 ```
 
-2. In the repo go to **Settings → Pages**, set **Source** to **GitHub Actions** (the included workflow deploys automatically), or choose **Deploy from a branch → main → /(root)**.
-3. Your site will be live at `https://<your-username>.github.io/meme-generator/`.
+## Deploy to GitHub Pages
 
-## Ideas for next steps
+Push everything (including the `lib` folder and `.github` folder) to the `main` branch of a **public** repo, then set **Settings → Pages → Source** to **GitHub Actions**. The included workflow publishes the site at `https://<your-username>.github.io/<repo-name>/`.
 
-- Draggable / multiple text boxes
-- Stickers and emoji
-- Template search via an API (e.g. Imgflip)
-- Save memes to a gallery with a backend
+## Tips
+
+- Large GIFs are slow to encode, so images are scaled down to 480 px on the longest side. Change `MAX_SIZE` in `script.js` if you want bigger.
+- Uploaded GIFs with more than 150 frames are thinned out to keep exporting quick (`MAX_GIF_FRAMES`).
+- GIFs with gradients get big. A photo or an animated GIF base usually produces smaller files.
+
+## Credits
+
+- [gif.js](https://github.com/jnordberg/gif.js) (MIT)
+- [gifuct-js](https://github.com/matt-way/gifuct-js) (MIT)
 
 ## License
 

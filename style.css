@@ -13,11 +13,12 @@ header p { margin: 0; color: #9aa0a6; }
 
 main {
   display: grid;
-  grid-template-columns: minmax(280px, 380px) 1fr;
+  grid-template-columns: minmax(280px, 400px) 1fr;
   gap: 24px;
   max-width: 1100px;
   margin: 24px auto;
   padding: 0 16px;
+  align-items: start;
 }
 
 .controls, .preview {
@@ -26,6 +27,17 @@ main {
   border-radius: 12px;
   padding: 16px;
 }
+
+.preview { position: sticky; top: 16px; }
+
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #4f8cff;
+  margin: 20px 0 12px;
+}
+h2:first-child { margin-top: 0; }
 
 .field { display: block; margin-bottom: 14px; }
 .field > span { display: block; font-size: 13px; color: #9aa0a6; margin-bottom: 6px; }
@@ -44,6 +56,7 @@ input[type="color"] { width: 100%; height: 36px; border: none; background: none;
 
 .row { display: flex; gap: 12px; align-items: flex-end; }
 .row .field:first-child { flex: 1; }
+.row .field:nth-child(2):not(.small) { flex: 1; }
 
 .templates { display: flex; gap: 8px; flex-wrap: wrap; }
 .templates button {
@@ -55,7 +68,7 @@ input[type="color"] { width: 100%; height: 36px; border: none; background: none;
   overflow: hidden;
   background: #0f1115;
 }
-.templates button.active { border-color: #4f8cff; }
+.templates button.active { border-color: #fff; }
 .templates img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -69,14 +82,23 @@ button {
   font-size: 14px;
 }
 button:hover { background: #2c3140; }
+button:disabled { opacity: .5; cursor: wait; }
 button.primary { background: #4f8cff; border-color: #4f8cff; color: #fff; }
 button.primary:hover { background: #3f7bef; }
 
-.preview { display: flex; justify-content: center; align-items: flex-start; }
+.status { min-height: 1.4em; margin: 12px 0 0; font-size: 13px; color: #9aa0a6; }
+.status.error { color: #ff7b72; }
+
+.preview { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 canvas { max-width: 100%; height: auto; border-radius: 8px; background: #000; }
+
+.result { text-align: center; width: 100%; }
+.result p { margin: 0 0 8px; font-size: 13px; color: #9aa0a6; }
+.result img { max-width: 100%; border-radius: 8px; }
 
 footer { text-align: center; padding: 24px; color: #6b7280; font-size: 13px; }
 
 @media (max-width: 800px) {
   main { grid-template-columns: 1fr; }
+  .preview { position: static; }
 }
