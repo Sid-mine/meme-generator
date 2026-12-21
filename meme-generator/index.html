@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>😂 Meme Generator</h1>
+    <p>Upload an image or pick a template, add your text, download your meme.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label class="field">
+        <span>Upload image</span>
+        <input type="file" id="upload" accept="image/*">
+      </label>
+
+      <div class="field">
+        <span>Templates</span>
+        <div id="templates" class="templates"></div>
+      </div>
+
+      <label class="field">
+        <span>Top text</span>
+        <input type="text" id="topText" placeholder="WHEN THE CODE WORKS">
+      </label>
+
+      <label class="field">
+        <span>Bottom text</span>
+        <input type="text" id="bottomText" placeholder="AND YOU DON'T KNOW WHY">
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Font size: <b id="sizeVal">48</b></span>
+          <input type="range" id="fontSize" min="16" max="120" value="48">
+        </label>
+        <label class="field small">
+          <span>Text</span>
+          <input type="color" id="textColor" value="#ffffff">
+        </label>
+        <label class="field small">
+          <span>Outline</span>
+          <input type="color" id="strokeColor" value="#000000">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Font</span>
+        <select id="fontFamily">
+          <option value="Impact">Impact</option>
+          <option value="Arial Black">Arial Black</option>
+          <option value="Comic Sans MS">Comic Sans</option>
+          <option value="Helvetica">Helvetica</option>
+        </select>
+      </label>
+
+      <div class="buttons">
+        <button id="download" class="primary">⬇ Download PNG</button>
+        <button id="copy">📋 Copy</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="preview">
+      <canvas id="canvas" width="600" height="600"></canvas>
+    </section>
+  </main>
+
+  <footer>Made with ❤️ — open source on GitHub</footer>
+  <script src="script.js"></script>
+</body>
+</html>
